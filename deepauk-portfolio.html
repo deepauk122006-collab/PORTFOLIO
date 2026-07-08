@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepauk M — AI &amp; DS Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1a1d24;
+    --bg-alt: #14171c;
+    --surface: #22262e;
+    --surface-hover: #282d37;
+    --border: #333947;
+    --text: #e4e6eb;
+    --muted: #8b92a5;
+    --keyword: #c99bff;
+    --string: #7fd99a;
+    --func: #6bb3f0;
+    --amber: #f0a868;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--keyword);color:#1a1d24;}
+
+  a{color:inherit;text-decoration:none;}
+
+  .container{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(26,29,36,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:960px;
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:15px;
+    color:var(--text);
+  }
+  .logo span{color:var(--func);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--string);}
+  .nav-links a::before{
+    content:attr(data-num);
+    color:var(--keyword);
+    margin-right:6px;
+  }
+  .burger{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed;
+      top:56px;left:0;right:0;
+      background:var(--bg-alt);
+      border-bottom:1px solid var(--border);
+      flex-direction:column;
+      padding:20px 24px;
+      gap:16px;
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .burger{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:100px 0 60px;
+  }
+  .editor-window{
+    width:100%;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .editor-titlebar{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:12px 16px;
+    background:var(--bg-alt);
+    border-bottom:1px solid var(--border);
+  }
+  .dots{display:flex;gap:8px;}
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.red{background:#ff5f57;}
+  .dot.yellow{background:#febc2e;}
+  .dot.green{background:#28c840;}
+  .filename{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+  }
+  .editor-body{
+    padding:32px 28px 40px;
+    font-family:var(--mono);
+    font-size:clamp(13px, 2.4vw, 17px);
+    overflow-x:auto;
+  }
+  .line{white-space:pre;}
+  .ln{color:#4a5063; display:inline-block; width:28px; user-select:none;}
+  .c-key{color:var(--keyword);}
+  .c-str{color:var(--string);}
+  .c-func{color:var(--func);}
+  .c-com{color:#5f6674;}
+  .c-txt{color:var(--text);}
+  .c-punc{color:var(--muted);}
+  .cursor{
+    display:inline-block;
+    width:8px;height:1.1em;
+    background:var(--amber);
+    vertical-align:text-bottom;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-actions{
+    margin-top:32px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:12px 22px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    transition:all .2s;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary{
+    background:var(--amber);
+    color:#1a1d24;
+    border-color:var(--amber);
+    font-weight:600;
+  }
+  .btn-primary:hover{background:#f5b878;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--func);color:var(--func);}
+
+  /* ---------- SECTION HEADER ---------- */
+  .section{padding:100px 0;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:44px;
+  }
+  .section-tag{
+    font-family:var(--mono);
+    color:var(--keyword);
+    font-size:14px;
+  }
+  .section-title{
+    font-family:var(--mono);
+    font-size:clamp(22px,4vw,30px);
+    font-weight:600;
+  }
+  .section-line{
+    flex:1;
+    height:1px;
+    background:var(--border);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-block{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--string);
+    border-radius:6px;
+    padding:28px 30px;
+    font-size:16px;
+    color:#c8cdd8;
+  }
+  .about-block .com-marker{
+    font-family:var(--mono);
+    color:var(--muted);
+    display:block;
+    margin-bottom:14px;
+    font-size:13px;
+  }
+
+  .facts{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .fact{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:18px 20px;
+  }
+  .fact-k{font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .fact-v{font-family:var(--mono);font-size:15px;color:var(--func);margin-top:6px;font-weight:600;}
+  @media (max-width:640px){.facts{grid-template-columns:1fr;}}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:flex;
+    gap:20px;
+    padding:20px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-mark{font-family:var(--mono);color:var(--keyword);font-size:14px;padding-top:2px;}
+  .edu-school{font-weight:600;font-size:16px;color:var(--text);}
+  .edu-degree{color:var(--muted);font-size:14px;margin-top:4px;}
+  .edu-meta{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+    margin-top:6px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{display:flex;flex-direction:column;gap:26px;}
+  .skill-group-label{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:8px 14px;
+    border-radius:5px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    transition:all .2s;
+  }
+  .tag:hover{border-color:var(--string);color:var(--string);transform:translateY(-2px);}
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:720px){.projects-grid{grid-template-columns:1fr;}}
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:border-color .2s, transform .2s;
+  }
+  .project-card:hover{border-color:var(--func);transform:translateY(-4px);}
+  .project-bar{
+    padding:10px 16px;
+    background:var(--bg-alt);
+    border-bottom:1px solid var(--border);
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+  }
+  .project-body{padding:22px;flex:1;display:flex;flex-direction:column;}
+  .project-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+    color:var(--text);
+  }
+  .project-desc{
+    font-size:14px;
+    color:var(--muted);
+    flex:1;
+    margin-bottom:18px;
+  }
+  .project-link{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--string);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .project-link:hover{color:var(--amber);}
+
+  /* ---------- CONTACT ---------- */
+  .terminal{
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:28px 30px;
+    font-family:var(--mono);
+    font-size:14px;
+  }
+  .term-line{margin-bottom:14px;color:var(--muted);}
+  .prompt{color:var(--string);}
+  .term-line a{color:var(--func);}
+  .term-line a:hover{color:var(--amber);text-decoration:underline;}
+
+  footer{
+    text-align:center;
+    padding:36px 0;
+    font-family:var(--mono);
+    font-size:12px;
+    color:#4a5063;
+    border-top:1px solid var(--border);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">deepauk<span>.m</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about" data-num="01">about</a>
+      <a href="#education" data-num="02">education</a>
+      <a href="#skills" data-num="03">skills</a>
+      <a href="#projects" data-num="04">projects</a>
+      <a href="#contact" data-num="05">contact</a>
+    </div>
+    <button class="burger" id="burger">☰</button>
+  </div>
+</nav>
+
+<header class="hero container">
+  <div class="editor-window">
+    <div class="editor-titlebar">
+      <div class="dots">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      </div>
+      <span class="filename">about-me.js</span>
+    </div>
+    <div class="editor-body">
+      <div class="line"><span class="ln">1</span><span class="c-key">const</span> <span class="c-txt">developer</span> <span class="c-punc">=</span> <span class="c-punc">{</span></div>
+      <div class="line"><span class="ln">2</span>  <span class="c-func">name</span><span class="c-punc">:</span> <span class="c-str">"Deepauk M"</span><span class="c-punc">,</span></div>
+      <div class="line"><span class="ln">3</span>  <span class="c-func">role</span><span class="c-punc">:</span> <span class="c-str">"AI &amp; DS Student"</span><span class="c-punc">,</span></div>
+      <div class="line"><span class="ln">4</span>  <span class="c-func">focus</span><span class="c-punc">:</span> <span class="c-punc">[</span><span class="c-str">"Python"</span><span class="c-punc">,</span> <span class="c-str">"JavaScript"</span><span class="c-punc">,</span> <span class="c-str">"ML"</span><span class="c-punc">]</span><span class="c-punc">,</span></div>
+      <div class="line"><span class="ln">5</span>  <span class="c-func">grinding</span><span class="c-punc">:</span> <span class="c-str">"LeetCode, daily"</span><span class="c-punc">,</span></div>
+      <div class="line"><span class="ln">6</span>  <span class="c-com">// always building, always learning</span></div>
+      <div class="line"><span class="ln">7</span><span class="c-punc">}</span><span class="cursor"></span></div>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-primary">view projects()</a>
+    <a href="#contact" class="btn btn-ghost">get in touch</a>
+    <a href="https://linkedin.com/in/deepauk-m" target="_blank" class="btn btn-ghost">linkedin ↗</a>
+  </div>
+</header>
+
+<section class="section container" id="about">
+  <div class="section-head"><span class="section-tag">01</span><span class="section-title">about</span><span class="section-line"></span></div>
+  <div class="about-block">
+    <span class="com-marker">/* summary.txt */</span>
+    I'm a motivated college student with a strong interest in software development and problem solving. I enjoy building projects and continuously sharpening my skills through consistent coding practice. I've worked with Python, JavaScript, and modern dev tools, and I actively practice on LeetCode. I'm passionate about applying what I learn to real-world problems, and I'm always eager to take on new challenges and grow through collaboration and hands-on experience.
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="fact-k">email</div><div class="fact-v">deepauk1220062@gmail.com</div></div>
+    <div class="fact"><div class="fact-k">phone</div><div class="fact-v">+91 76048 67774</div></div>
+    <div class="fact"><div class="fact-k">languages</div><div class="fact-v">Tamil · English · Kannada</div></div>
+  </div>
+</section>
+
+<section class="section container" id="education">
+  <div class="section-head"><span class="section-tag">02</span><span class="section-title">education</span><span class="section-line"></span></div>
+  <div class="edu-item">
+    <span class="edu-mark">&gt;</span>
+    <div>
+      <div class="edu-school">SNS College of Technology</div>
+      <div class="edu-degree">B.Tech, Artificial Intelligence &amp; Data Science</div>
+      <div class="edu-meta">CGPA: 7.86 / 10</div>
+    </div>
+  </div>
+  <div class="edu-item">
+    <span class="edu-mark">&gt;</span>
+    <div>
+      <div class="edu-school">Kamarajar Vidhyasalai Matric Hr Sec School</div>
+      <div class="edu-degree">Higher Secondary (Class XII), State Board</div>
+      <div class="edu-meta">Completed</div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="skills">
+  <div class="section-head"><span class="section-tag">03</span><span class="section-title">skills</span><span class="section-line"></span></div>
+  <div class="skill-groups">
+    <div>
+      <div class="skill-group-label">// languages</div>
+      <div class="tag-row">
+        <span class="tag">C</span><span class="tag">Python</span><span class="tag">HTML</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-label">// tools &amp; platforms</div>
+      <div class="tag-row">
+        <span class="tag">Git &amp; GitHub</span><span class="tag">VS Code</span><span class="tag">Hugging Face</span><span class="tag">Postman</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-label">// practice</div>
+      <div class="tag-row">
+        <span class="tag">LeetCode</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="projects">
+  <div class="section-head"><span class="section-tag">04</span><span class="section-title">projects</span><span class="section-line"></span></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-bar"><span>weather-dashboard</span><span>JS</span></div>
+      <div class="project-body">
+        <div class="project-title">Weather Dashboard</div>
+        <div class="project-desc">A web app for real-time weather lookup by city, pulling live data — temperature, humidity, wind speed, and conditions — from a third-party weather API. Includes search, multi-day forecasts, and location-based auto-detection.</div>
+        <a class="project-link" href="https://github.com/deepauk122006-collab/Weather-Dashboard-" target="_blank">view repo →</a>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-bar"><span>movie-recommender</span><span>Python</span></div>
+      <div class="project-body">
+        <div class="project-title">Movie Recommendation System</div>
+        <div class="project-desc">A machine-learning app that suggests personalized movies using content-based filtering (genre, director, plot) and collaborative filtering (similar-user preferences), ranked from watch history or a chosen title.</div>
+        <a class="project-link" href="https://github.com/deepauk122006-collab/movie-recommendation-system-" target="_blank">view repo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="contact">
+  <div class="section-head"><span class="section-tag">05</span><span class="section-title">contact</span><span class="section-line"></span></div>
+  <div class="terminal">
+    <div class="term-line"><span class="prompt">$</span> whoami</div>
+    <div class="term-line">Deepauk M — open to opportunities &amp; collaboration</div>
+    <div class="term-line"><span class="prompt">$</span> cat contact.txt</div>
+    <div class="term-line">email: <a href="mailto:deepauk1220062@gmail.com">deepauk1220062@gmail.com</a></div>
+    <div class="term-line">phone: <a href="tel:+917604867774">+91 76048 67774</a></div>
+    <div class="term-line">linkedin: <a href="https://linkedin.com/in/deepauk-m" target="_blank">linkedin.com/in/deepauk-m</a></div>
+    <div class="term-line"><span class="prompt">$</span> <span class="cursor"></span></div>
+  </div>
+</section>
+
+<footer>© 2026 Deepauk M — built with HTML, CSS &amp; JS</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+
+</body>
+</html>
